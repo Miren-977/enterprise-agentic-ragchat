@@ -43,9 +43,11 @@ To be defined.
 
 To be defined.
 
-## 6. Existing Code Review — Nina
+## 6. Implementation Strategy
 
-To be evaluated.
+The platform will be built from scratch to ensure full
+understanding of architectural decisions, component
+interactions and implementation choices.
 
 ## 7. Architecture Decision Records
 
