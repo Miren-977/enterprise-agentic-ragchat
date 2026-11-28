@@ -170,16 +170,19 @@ Development progress and architectural decisions will be documented through incr
 
 ## Development Roadmap
 
+## Development Roadmap
+
 - [x] Repository initialization
 - [ ] System design
-- [ ] Nina code review
+- [ ] Frontend and backend foundation
+- [ ] Initial Netlify deployment
+- [ ] Customer chat interface
 - [ ] Knowledge base
 - [ ] Custom RAG engine
-- [ ] Multilingual processing
-- [ ] Customer chat interface
 - [ ] Source citations
 - [ ] Controlled agentic retrieval
 - [ ] Agentic tool calling
+- [ ] Multilingual processing
 - [ ] Speech-to-Text
 - [ ] Text-to-Speech
 - [ ] Shared Inbox
@@ -190,7 +193,7 @@ Development progress and architectural decisions will be documented through incr
 - [ ] Web crawler
 - [ ] Security and guardrails
 - [ ] Load testing
-- [ ] Public deployment
+- [ ] Final public demo release
 
 ## Technical Documentation
 
