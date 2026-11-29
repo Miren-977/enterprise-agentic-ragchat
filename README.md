@@ -25,10 +25,19 @@ The architecture adopts standardized interfaces and interchangeable providers to
 - Performance and load testing
 - Security and guardrails
 - Extensible messaging channels
+- Plugin architecture with interchangeable LLM and messaging providers
+- Skill Management and comparative benchmarking
 
 ## Architecture
 
 **Modular Monolith Architecture with Serverless Deployment**
+
+The system combines:
+
+- Modular Monolith Architecture
+- Layered Architecture
+- Plugin Architecture
+- Serverless Deployment
 
 Preliminary high-level architecture:
 
@@ -55,12 +64,25 @@ Agentic RAG      Conversation     Observability
     +-- Citations                     +-- API Costs
                      |
                      v
+              Plugin Manager
+                     |
+                     v
               Provider Layer
                      |
     +----------------+----------------+
     |                |                |
-Foundation        Voice AI        Persistent
-  Model           STT / TTS        Storage
+Foundation        Voice AI        Messaging
+  Models          STT / TTS        Channels
+    |                |                |
+    +-- OpenAI       +-- STT          +-- Web Chat
+    +-- Anthropic    +-- TTS          +-- Telegram
+
+              Data Layer
+                   |
+    +--------------+--------------+
+    |              |              |
+Knowledge       Supabase         Web
+  Base           Storage        Crawler
 ```
 
 The detailed architecture, component interactions and data flows are documented in [System Design](docs/system-design.md) as the project evolves.
@@ -97,12 +119,12 @@ Language quality and voice support will be evaluated individually.
 | Serverless Infrastructure | Netlify Functions |
 | AI Orchestration | LangGraph.js |
 | RAG Framework | LangChain.js |
-| AI Provider | OpenAI API |
+| AI Providers | OpenAI / Anthropic (interchangeable) |
 | Retrieval | Custom RAG Engine |
 | Voice AI | STT / TTS APIs |
 | Knowledge Base | Repository-based documents and embeddings |
-| Persistent Storage | Netlify Blobs or Supabase (to be evaluated) |
-| Messaging Channel | Web Chat (extensible to external channels) |
+| Persistent Storage | Supabase |
+| Messaging Channels | Web Chat / Telegram (plugin-based) |
 | Web Crawler | Custom Implementation |
 | Analytics | Custom Dashboard |
 | Version Control | GitHub |
@@ -133,6 +155,8 @@ In a production environment, operator dashboards and technical logs must be rest
 
 - Source code ownership
 - Modular Monolith Architecture
+- Layered Architecture
+- Plugin Architecture
 - Standardized interfaces
 - Interchangeable service providers
 - Extensible messaging channels
@@ -146,7 +170,7 @@ In a production environment, operator dashboards and technical logs must be rest
 
 ## Demonstration
 
-The public demo will use fictional insurance-related knowledge documents to demonstrate multilingual customer support, agentic retrieval, voice interaction and human handover.
+The public demo will use fictional insurance-related knowledge documents to demonstrate multilingual customer support, agentic retrieval, multichannel messaging, voice interaction and human handover.
 
 The demonstration interface will include:
 
@@ -155,6 +179,7 @@ The demonstration interface will include:
 - Shared Inbox
 - Analytics
 - Live Logs
+- Plugin Manager
 
 This is an independent technical demonstration and is not affiliated with any insurance company or conversational AI vendor.
 
@@ -162,15 +187,17 @@ This is an independent technical demonstration and is not affiliated with any in
 
 Each development module follows an iterative engineering cycle:
 
-**Concept → Design → Build → Experiment → Evaluate → Commit**
+**Concept → Design → Build → Commit → Deploy → Experiment → Evaluate**
 
 Architectural alternatives will be compared through experimentation, testing and performance measurements.
 
 Development progress and architectural decisions will be documented through incremental Git commits.
 
-## Development Roadmap
+Incremental Netlify deployments will enable continuous online testing and evaluation throughout development.
 
 ## Development Roadmap
+
+### Release 1 — Core Enterprise Demo (v0.1.0)
 
 - [x] Repository initialization
 - [ ] System design
@@ -183,15 +210,28 @@ Development progress and architectural decisions will be documented through incr
 - [ ] Controlled agentic retrieval
 - [ ] Agentic tool calling
 - [ ] Multilingual processing
-- [ ] Speech-to-Text
-- [ ] Text-to-Speech
+- [ ] Plugin architecture
+- [ ] LLM provider switching (GPT / Claude)
+- [ ] Supabase integration
 - [ ] Shared Inbox
 - [ ] Human Handover
+- [ ] Messaging plugins (Web Chat / Telegram)
 - [ ] Bidirectional messaging
-- [ ] Analytics dashboard
-- [ ] Live Logs
+- [ ] Basic analytics and Live Logs
+- [ ] Basic security and testing
+- [ ] Core demo release
+
+### Release 2 — Enterprise Extension (v0.2.0)
+
+- [ ] Plugin Manager UI
+- [ ] Additional provider plugins
+- [ ] Speech-to-Text
+- [ ] Text-to-Speech
 - [ ] Web crawler
-- [ ] Security and guardrails
+- [ ] Skill Management
+- [ ] Skill Evaluation & Benchmarking
+- [ ] Advanced analytics dashboard
+- [ ] Advanced security and guardrails
 - [ ] Load testing
 - [ ] Final public demo release
 
@@ -205,7 +245,7 @@ Under active development.
 
 Currently in the system design and architecture definition phase.
 
-The listed features represent the planned implementation scope.
+The listed features represent the planned implementation scope, organized into two incremental releases.
 
 ## Live Demo
 
