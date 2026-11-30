@@ -19,8 +19,10 @@ export async function sendChatMessage(message: string): Promise<string> {
   });
 
   // Handle unsuccessful HTTP responses.
+  // Error Handling: preserve the backend error message.
   if (!result.ok) {
-    throw new Error('Request failed');
+    const errorData = await result.json();
+    throw new Error(errorData.error || 'Request failed');
   }
 
   // Parse the JSON response received from the backend.

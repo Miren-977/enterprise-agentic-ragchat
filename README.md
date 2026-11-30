@@ -203,7 +203,7 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 - [x] System design
 - [x] Frontend and backend foundation
 - [x] Initial Netlify deployment
-- [ ] Customer chat interface
+- [x] Customer chat interface
 - [ ] Knowledge base
 - [ ] Custom RAG engine
 - [ ] Source citations

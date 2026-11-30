@@ -1,31 +1,66 @@
 import { useState } from 'react';
 import './App.css';
 
-// Separation of Concerns (SoC):
-// UI and state management remain in App.tsx.
-// HTTP communication is delegated to chatService.ts.
+import ChatHistory from './components/ChatHistory';
+import ChatInput from './components/ChatInput';
+import Navigation from './components/Navigation';
+import EnterpriseDashboard from './components/EnterpriseDashboard';
+
+import type { AppView } from './components/Navigation';
+import type { ChatMessage } from './types/chat';
+
 import { sendChatMessage } from './services/chatService';
 
-export default function App() {
-  const [message, setMessage] = useState('');
-  const [response, setResponse] = useState('');
+// Presentation Layer
+// Component Composition and State Management:
+// Coordinate application views and conversation state.
 
-  // Loading State: track request processing.
+export default function App() {
+  const [activeView, setActiveView] = useState<AppView>('chat');
+  const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  async function sendMessage() {
+  // Encapsulation: centralize message creation.
+  function addMessage(
+    role: ChatMessage['role'],
+    content: string
+  ) {
+    const newMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role,
+      content,
+      timestamp: new Date().toISOString()
+    };
 
-    // Activate loading state.
+    setMessages((previous) => [...previous, newMessage]);
+  }
+
+  // Coordinate the request-response lifecycle.
+  async function sendMessage() {
+    const content = message.trim();
+
+    // Input Validation.
+    if (!content || isLoading) return;
+
+    addMessage('user', content);
+    setMessage('');
     setIsLoading(true);
 
     try {
-      const reply = await sendChatMessage(message);
-      setResponse(reply);
-    } catch {
-      setResponse('Backend connection failed');
-    } finally {
+      // Delegate HTTP communication to the service.
+      const reply = await sendChatMessage(content);
 
-      // Reset loading state regardless of success or failure.
+      addMessage('assistant', reply);
+    } catch (error) {
+      // Error Handling.
+      addMessage(
+        'error',
+        error instanceof Error
+          ? error.message
+          : 'Backend connection failed'
+      );
+    } finally {
       setIsLoading(false);
     }
   }
@@ -33,21 +68,29 @@ export default function App() {
   return (
     <main>
       <h1>Enterprise Agentic RAGChat</h1>
-      <p>Customer Chat</p>
 
-      <input
-        type="text"
-        placeholder="Type your message..."
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
+      <Navigation
+        activeView={activeView}
+        onViewChange={setActiveView}
       />
 
-      {/* Disable the button during request processing. */}
-      <button onClick={sendMessage} disabled={isLoading}>
-        {isLoading ? 'Processing...' : 'Send'}
-      </button>
+      {/* Conditional Rendering: display the selected view. */}
+      {activeView === 'chat' ? (
+        <section className="customer-chat">
+          <h2>Customer Chat</h2>
 
-      <p>{response}</p>
+          <ChatHistory messages={messages} />
+
+          <ChatInput
+            message={message}
+            isLoading={isLoading}
+            onMessageChange={setMessage}
+            onSend={sendMessage}
+          />
+        </section>
+      ) : (
+        <EnterpriseDashboard />
+      )}
     </main>
   );
 }
