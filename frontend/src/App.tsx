@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 
-import ChatHistory from './components/ChatHistory';
-import ChatInput from './components/ChatInput';
+import ChatWidget from './components/ChatWidget';
 import Navigation from './components/Navigation';
 import EnterpriseDashboard from './components/EnterpriseDashboard';
 
@@ -77,16 +76,21 @@ export default function App() {
       {/* Conditional Rendering: display the selected view. */}
       {activeView === 'chat' ? (
         <section className="customer-chat">
-          <h2>Customer Chat</h2>
 
-          <ChatHistory messages={messages} />
+          <div className="customer-hero">
+            <h2>AI-powered customer support</h2>
+            <p>Multilingual enterprise conversational AI</p>
+            <p>Open the chat widget to start a conversation.</p>
+          </div>
 
-          <ChatInput
+          <ChatWidget
+            messages={messages}
             message={message}
             isLoading={isLoading}
             onMessageChange={setMessage}
             onSend={sendMessage}
           />
+
         </section>
       ) : (
         <EnterpriseDashboard />
