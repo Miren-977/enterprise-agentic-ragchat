@@ -41,8 +41,15 @@ export function parseDocument(
   document: RawDocument
 ): ParsedDocument {
 
+  // Input Normalization:
+  // Remove BOM, normalize line endings and leading whitespace.
+  const normalizedContent = document.content
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n')
+    .trimStart();
+
   // Separate YAML front matter from Markdown content.
-  const { data, content } = matter(document.content);
+  const { data, content } = matter(normalizedContent);
 
   // Validate mandatory metadata fields.
   for (const field of REQUIRED_FIELDS) {

@@ -39,8 +39,7 @@ No. RRA is an independent rights administration
 agency, not a collective management organization
 or performing rights organization.
 
-## Can I use RRA if I am already registered
-with a collecting society?
+## Can I use RRA if I am already registered with a collecting society?
 
 Yes, provided that existing agreements allow
 the requested administration activities.
@@ -112,8 +111,7 @@ Detailed annual fees, administration commissions
 and catalog capacities are specified in the
 Pricing and Fees document.
 
-## Are there additional fees for historical
-royalty recovery?
+## Are there additional fees for historical royalty recovery?
 
 Historical royalty recovery is an optional service.
 
@@ -134,8 +132,7 @@ Detailed payment dates and conditions are
 specified in the Royalty Payments and
 Reporting document.
 
-## What happens if my royalties are below
-the minimum payout threshold?
+## What happens if my royalties are below the minimum payout threshold?
 
 Eligible balances are carried forward
 to subsequent payment cycles until the
@@ -155,15 +152,13 @@ legal requirements.
 No. Standard service agreements require
 explicit client confirmation before renewal.
 
-## Can I check my personal royalty balance
-through the chat?
+## Can I check my personal royalty balance through the chat?
 
 No. The public customer support chat does
 not have access to individual client accounts,
 personal royalty balances or payment records.
 
-## Can I submit my banking details through
-the chat?
+## Can I submit my banking details through the chat?
 
 No. Users must not submit banking details,
 passwords, identity documents or confidential

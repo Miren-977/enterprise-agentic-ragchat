@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-001
 title: Company Overview
