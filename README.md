@@ -200,9 +200,9 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 ### Release 1 — Core Enterprise Demo (v0.1.0)
 
 - [x] Repository initialization
-- [ ] System design
-- [ ] Frontend and backend foundation
-- [ ] Initial Netlify deployment
+- [x] System design
+- [x] Frontend and backend foundation
+- [x] Initial Netlify deployment
 - [ ] Customer chat interface
 - [ ] Knowledge base
 - [ ] Custom RAG engine

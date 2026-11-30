@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './App.css';
 
 // Separation of Concerns (SoC):
 // UI and state management remain in App.tsx.
@@ -9,12 +10,23 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [response, setResponse] = useState('');
 
+  // Loading State: track request processing.
+  const [isLoading, setIsLoading] = useState(false);
+
   async function sendMessage() {
+
+    // Activate loading state.
+    setIsLoading(true);
+
     try {
       const reply = await sendChatMessage(message);
       setResponse(reply);
     } catch {
       setResponse('Backend connection failed');
+    } finally {
+
+      // Reset loading state regardless of success or failure.
+      setIsLoading(false);
     }
   }
 
@@ -30,7 +42,10 @@ export default function App() {
         onChange={(e) => setMessage(e.target.value)}
       />
 
-      <button onClick={sendMessage}>Send</button>
+      {/* Disable the button during request processing. */}
+      <button onClick={sendMessage} disabled={isLoading}>
+        {isLoading ? 'Processing...' : 'Send'}
+      </button>
 
       <p>{response}</p>
     </main>
