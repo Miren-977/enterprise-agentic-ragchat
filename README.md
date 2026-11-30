@@ -1,5 +1,18 @@
 # Enterprise Agentic RAGChat
 
+## Live Demo
+
+[Launch Enterprise Agentic RAGChat](https://enterprise-agentic-ragchat.netlify.app)
+
+**Status:** Active development — Work in progress.
+
+The application is continuously updated as new
+components and functionalities are implemented.
+
+The current demonstration uses Resonance Rights Agency
+(RRA), a fictional music rights and royalty management
+company, as its enterprise customer support use case.
+
 **Custom Multilingual Conversational AI & Customer Support Platform**
 
 A proprietary conversational AI platform based on a **Modular Monolith Architecture with Serverless Deployment**, combining Retrieval-Augmented Generation (RAG), controlled agentic behavior, Voice AI and customer support management.
@@ -206,7 +219,7 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 - [x] Customer chat interface
 - [x] Knowledge base
 - [x] Custom RAG engine
-- [ ] Source citations
+- [x] Source citations
 - [ ] Controlled agentic retrieval
 - [ ] Agentic tool calling
 - [ ] Multilingual processing

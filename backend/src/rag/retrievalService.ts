@@ -1,0 +1,87 @@
+
+// RAG Layer
+// Retrieval Service:
+// Retrieve relevant knowledge chunks using semantic similarity.
+
+import { embedQuery } from './embeddingService';
+import { getVectorStore } from './vectorStore';
+import type { KnowledgeChunk } from '../knowledge/textSplitter';
+
+// Define the default number of retrieved chunks.
+const DEFAULT_TOP_K = 5;
+
+// Define the structure of a retrieval result.
+export interface RetrievalResult {
+  chunk: KnowledgeChunk;
+  score: number;
+}
+
+// Calculate cosine similarity between two vectors.
+function cosineSimilarity(
+  vectorA: number[],
+  vectorB: number[]
+): number {
+
+  // Validate vector dimensions.
+  if (
+    vectorA.length === 0 ||
+    vectorA.length !== vectorB.length
+  ) {
+    throw new Error('Invalid embedding dimensions.');
+  }
+
+  let dotProduct = 0;
+  let normA = 0;
+  let normB = 0;
+
+  for (let i = 0; i < vectorA.length; i++) {
+    dotProduct += vectorA[i] * vectorB[i];
+    normA += vectorA[i] ** 2;
+    normB += vectorB[i] ** 2;
+  }
+
+  const denominator = Math.sqrt(normA) * Math.sqrt(normB);
+
+  // Prevent invalid similarity calculations.
+  if (!Number.isFinite(denominator) || denominator === 0) {
+    throw new Error('Invalid embedding vector.');
+  }
+
+  return dotProduct / denominator;
+}
+
+// Retrieve the most relevant knowledge chunks.
+export async function retrieveRelevantChunks(
+  query: string,
+  topK: number = DEFAULT_TOP_K
+): Promise<RetrievalResult[]> {
+
+  // Validate the retrieval input.
+  if (!query.trim()) {
+    throw new Error('Retrieval query cannot be empty.');
+  }
+
+  if (!Number.isInteger(topK) || topK < 1) {
+    throw new Error('Invalid retrieval limit.');
+  }
+
+  // Load or initialize the vector index.
+  const vectorStore = await getVectorStore();
+
+  // Convert the user query into an embedding.
+  const queryEmbedding = await embedQuery(query.trim());
+
+  // Calculate semantic similarity for each indexed chunk.
+  const results: RetrievalResult[] = vectorStore.map(item => ({
+    chunk: item.chunk,
+    score: cosineSimilarity(
+      queryEmbedding,
+      item.embedding
+    )
+  }));
+
+  // Rank results and return the most relevant chunks.
+  return results
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topK);
+}

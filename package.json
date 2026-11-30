@@ -10,7 +10,9 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "gray-matter": "^4.0.3"
+    "gray-matter": "^4.0.3",
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

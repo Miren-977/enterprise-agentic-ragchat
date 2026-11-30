@@ -1,11 +1,16 @@
+
 // Separation of Concerns (SoC):
 // Separates HTTP communication from the user interface.
 
 // High Cohesion:
 // Groups chat-related API communication functions.
 
+import type { ChatResponse } from '../types/chat';
+
 // Sends a user message to the backend and returns its response.
-export async function sendChatMessage(message: string): Promise<string> {
+export async function sendChatMessage(
+  message: string
+): Promise<ChatResponse> {
 
   // Send an HTTP POST request to the Netlify API endpoint.
   const result = await fetch('/.netlify/functions/chat', {
@@ -28,6 +33,19 @@ export async function sendChatMessage(message: string): Promise<string> {
   // Parse the JSON response received from the backend.
   const data = await result.json();
 
-  // Return the backend message to the frontend.
-  return data.message;
+  // Response Validation:
+  // Ensure the response follows the expected API contract.
+  if (
+    typeof data?.message !== 'string' ||
+    !data.message.trim() ||
+    !Array.isArray(data.citations)
+  ) {
+    throw new Error('Invalid API response');
+  }
+
+  // Return the structured response to the frontend.
+  return {
+    message: data.message,
+    citations: data.citations
+  };
 }

@@ -388,3 +388,75 @@ input:focus-visible {
   color: var(--muted);
   background-color: var(--surface);
 }
+
+/* Source Citations */
+
+/* Separate source references from the response text. */
+.message-citations {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cbd5e1;
+}
+
+/* Citation Section Heading */
+.citations-title {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Citation List */
+.citations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Individual Source Citation */
+.citation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Numeric Source Reference */
+.citation-reference {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Source Metadata */
+.citation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.citation-document {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.citation-section {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.citation-document-id {
+  font-size: 10px;
+  color: var(--muted);
+}
+

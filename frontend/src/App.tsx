@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import './App.css';
 
@@ -6,7 +7,7 @@ import Navigation from './components/Navigation';
 import EnterpriseDashboard from './components/EnterpriseDashboard';
 
 import type { AppView } from './components/Navigation';
-import type { ChatMessage } from './types/chat';
+import type { ChatMessage, SourceCitation } from './types/chat';
 
 import { sendChatMessage } from './services/chatService';
 
@@ -23,13 +24,15 @@ export default function App() {
   // Encapsulation: centralize message creation.
   function addMessage(
     role: ChatMessage['role'],
-    content: string
+    content: string,
+    citations?: SourceCitation[]
   ) {
     const newMessage: ChatMessage = {
       id: crypto.randomUUID(),
       role,
       content,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      citations
     };
 
     setMessages((previous) => [...previous, newMessage]);
@@ -50,7 +53,13 @@ export default function App() {
       // Delegate HTTP communication to the service.
       const reply = await sendChatMessage(content);
 
-      addMessage('assistant', reply);
+      // Associate the response with its source citations.
+      addMessage(
+        'assistant',
+        reply.message,
+        reply.citations
+      );
+
     } catch (error) {
       // Error Handling.
       addMessage(

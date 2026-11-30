@@ -1,8 +1,12 @@
+
 // API Layer
 // Separation of Concerns (SoC):
 // HTTP handling is separated from application logic.
 
 import { processChatMessage } from '../../backend/src/services/chatService';
+
+// Define the maximum allowed message length.
+const MAX_MESSAGE_LENGTH = 2000;
 
 export default async function handler(request: Request) {
 
@@ -30,10 +34,12 @@ export default async function handler(request: Request) {
   }
 
   // Request Validation:
-  // Ensure the incoming message is a valid, non-empty string.
+  // Ensure the incoming message is a valid, non-empty string
+  // within the maximum allowed length.
   if (
     typeof body?.message !== 'string' ||
-    body.message.trim().length === 0
+    body.message.trim().length === 0 ||
+    body.message.length > MAX_MESSAGE_LENGTH
   ) {
     return Response.json(
       { error: 'Invalid message' },
@@ -45,21 +51,29 @@ export default async function handler(request: Request) {
   try {
 
     // Delegate processing to the Application Layer.
-    const reply = await processChatMessage(body.message);
+    const response = await processChatMessage(body.message);
 
     // Logging: successful application processing.
     console.info('[Chat API] Message processed successfully');
 
-    // Return the application response to the frontend.
-    return Response.json({
-      message: reply
-    });
+    // Logging: number of validated source references.
+    console.info(
+      '[Chat API] Source citations:',
+      response.citations.length
+    );
 
-  } catch {
+    // Return the structured application response.
+    return Response.json(response);
+
+  } catch (error) {
 
     // Logging: application failures.
-    console.error('[Chat API] Application processing failed');
+    console.error(
+      '[Chat API] Application processing failed:',
+      error instanceof Error ? error.message : 'Unknown error'
+    );
 
+    // Return a generic error without exposing internal details.
     return Response.json(
       { error: 'Internal server error' },
       { status: 500 }
