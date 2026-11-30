@@ -16,11 +16,20 @@ export default function ChatHistory({ messages }: ChatHistoryProps) {
   // DOM Reference: access the chat history container.
   const historyRef = useRef<HTMLDivElement>(null);
 
-  // Side Effect: scroll automatically when messages change.
+  // Usability: smoothly scroll to the latest message.
   useEffect(() => {
-    if (historyRef.current) {
-      historyRef.current.scrollTop =
-        historyRef.current.scrollHeight;
+    const container = historyRef.current;
+
+    if (container) {
+      // Accessibility: respect reduced motion preferences.
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
     }
   }, [messages]);
 

@@ -2,6 +2,8 @@
 // Single Responsibility Principle (SRP):
 // Handle the chat input and message submission.
 
+import { useRef, useEffect } from 'react';
+
 // Define the component input.
 interface ChatInputProps {
   message: string;
@@ -16,6 +18,17 @@ export default function ChatInput({
   onMessageChange,
   onSend
 }: ChatInputProps) {
+
+  // DOM Reference: access the input field.
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Usability: restore focus after message processing.
+  useEffect(() => {
+    if (!isLoading) {
+      inputRef.current?.focus();
+    }
+  }, [isLoading]);
+
   return (
     <form
       className="chat-input"
@@ -29,6 +42,7 @@ export default function ChatInput({
       }}
     >
       <input
+        ref={inputRef}
         type="text"
         placeholder="Type your message..."
         value={message}
