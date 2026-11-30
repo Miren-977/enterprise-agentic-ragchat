@@ -1,8 +1,10 @@
+
 // Presentation Layer
 // Single Responsibility Principle (SRP):
 // Handle the chat input and message submission.
 
 import { useRef, useEffect } from 'react';
+import { companyConfig } from '../config/company';
 
 // Define the component input.
 interface ChatInputProps {
@@ -44,7 +46,7 @@ export default function ChatInput({
       <input
         ref={inputRef}
         type="text"
-        placeholder="Type your message..."
+        placeholder={companyConfig.inputPlaceholder}
         value={message}
         onChange={(event) => onMessageChange(event.target.value)}
         disabled={isLoading}

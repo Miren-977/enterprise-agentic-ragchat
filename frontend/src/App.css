@@ -325,3 +325,66 @@ input:focus-visible {
     border-radius: 0;
   }
 }
+
+/* White-label Customer Chat */
+
+/* Welcome Screen */
+.chat-welcome {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+}
+
+.chat-welcome p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Suggested Questions */
+.suggested-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggested-question {
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.suggested-question:hover:not(:disabled) {
+  background-color: var(--background);
+  border-color: var(--muted);
+}
+
+/* Avoid empty chat history occupying welcome screen space. */
+.chat-welcome + .chat-history:empty {
+  display: none;
+}
+
+/* Preserve header visibility. */
+.chat-widget-header {
+  flex-shrink: 0;
+}
+
+/* Demo Disclaimer */
+.chat-disclaimer {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+  background-color: var(--surface);
+}

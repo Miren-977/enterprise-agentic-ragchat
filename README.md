@@ -204,8 +204,8 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 - [x] Frontend and backend foundation
 - [x] Initial Netlify deployment
 - [x] Customer chat interface
-- [ ] Knowledge base
-- [ ] Custom RAG engine
+- [x] Knowledge base
+- [x] Custom RAG engine
 - [ ] Source citations
 - [ ] Controlled agentic retrieval
 - [ ] Agentic tool calling

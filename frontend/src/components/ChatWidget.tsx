@@ -1,11 +1,13 @@
+
 // Presentation Layer
 // Component Composition:
-// Combine chat components into a floating widget.
+// Combine chat components into a floating white-label widget.
 
 import { useState } from 'react';
 import ChatHistory from './ChatHistory';
 import ChatInput from './ChatInput';
 import type { ChatMessage } from '../types/chat';
+import { companyConfig } from '../config/company';
 
 interface ChatWidgetProps {
   messages: ChatMessage[];
@@ -34,8 +36,8 @@ export default function ChatWidget({
 
           <header className="chat-widget-header">
             <div>
-              <h3>AI Assistant</h3>
-              <span>Customer Support</span>
+              <h3>{companyConfig.name}</h3>
+              <span>{companyConfig.tagline}</span>
             </div>
 
             <button
@@ -47,6 +49,31 @@ export default function ChatWidget({
             </button>
           </header>
 
+          {/* Display the welcome screen before the conversation. */}
+          {messages.length === 0 && (
+            <div className="chat-welcome">
+
+              <p>{companyConfig.welcomeMessage}</p>
+
+              <div className="suggested-questions">
+                {companyConfig.suggestedQuestions.map(
+                  (question) => (
+                    <button
+                      key={question}
+                      type="button"
+                      className="suggested-question"
+                      disabled={isLoading}
+                      onClick={() => onMessageChange(question)}
+                    >
+                      {question}
+                    </button>
+                  )
+                )}
+              </div>
+
+            </div>
+          )}
+
           <ChatHistory messages={messages} />
 
           <ChatInput
@@ -55,6 +82,11 @@ export default function ChatWidget({
             onMessageChange={onMessageChange}
             onSend={onSend}
           />
+
+          {/* Identify the fictional demo company. */}
+          <div className="chat-disclaimer">
+            {companyConfig.disclaimer}
+          </div>
 
         </section>
       )}
