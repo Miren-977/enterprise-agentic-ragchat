@@ -1,4 +1,3 @@
-
 // Testing Layer
 // Knowledge Ingestion Test:
 // Verify the document ingestion pipeline in the serverless environment.
@@ -11,6 +10,8 @@ export const handler = async () => {
 
   try {
 
+    console.info('[Knowledge Test] Starting ingestion.');
+
     const startTime = Date.now();
 
     // Execute the ingestion pipeline.
@@ -18,6 +19,12 @@ export const handler = async () => {
 
     // Calculate ingestion execution time.
     const durationMs = Date.now() - startTime;
+
+    console.info('[Knowledge Test] Ingestion completed:', {
+      documentCount: knowledgeBase.documentCount,
+      chunkCount: knowledgeBase.chunkCount,
+      durationMs
+    });
 
     // Return diagnostic information.
     return {

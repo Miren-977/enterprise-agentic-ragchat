@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-005
 title: Client and Music Catalog Registration
@@ -125,7 +124,7 @@ process covering:
 Incomplete or conflicting information may require
 additional documentation.
 
-## Registration Processing Times
+## Application Review and Music Catalog Verification Times
 
 RRA aims to complete initial application reviews
 within five business days.
