@@ -81,9 +81,30 @@ export async function retrieveRelevantChunks(
   }));
 
     // Rank results and select the most relevant chunks.
-  const rankedResults = results
-    .sort((a, b) => b.score - a.score)
-    .slice(0, topK);
+  //const rankedResults = results
+    //.sort((a, b) => b.score - a.score)
+    //.slice(0, topK);
+
+    // Rank all chunks by semantic similarity.
+const sortedResults = results.sort(
+  (a, b) => b.score - a.score
+);
+
+// Temporary diagnostic: inspect the target chunk.
+const targetIndex = sortedResults.findIndex(
+  result => result.chunk.id === 'RRA-005-9'
+);
+
+console.info('[Retrieval Diagnostic]', {
+  chunkId: 'RRA-005-9',
+  found: targetIndex !== -1,
+  rank: targetIndex !== -1 ? targetIndex + 1 : null,
+  score: sortedResults[targetIndex]?.score ?? null
+});
+
+// Select the most relevant chunks.
+const rankedResults = sortedResults.slice(0, topK);
+
 
   // Log retrieval diagnostics.
   console.info('[Retrieval] Indexed chunks:', vectorStore.length);
