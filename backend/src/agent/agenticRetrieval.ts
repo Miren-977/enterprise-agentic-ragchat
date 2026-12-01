@@ -64,6 +64,8 @@ export async function performAgenticRetrieval(
   }
 
   console.info('[Agentic Retrieval] Query count:', queries.length);
+    // Log generated queries for retrieval diagnostics.
+  console.info('[Agentic Retrieval] Generated queries:', queries);
 
   // Execute targeted retrieval operations.
   const results = await Promise.all(
@@ -84,8 +86,45 @@ export async function performAgenticRetrieval(
     }
   }
 
-  // Rank and limit the final retrieval results.
-  return [...uniqueResults.values()]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, MAX_RESULTS);
+    // Preserve the highest-ranked result from each query.
+    const selectedResults = new Map<string, RetrievalResult>();
+
+    for (const queryResults of results) {
+
+    const bestResult = queryResults[0];
+
+    if (bestResult) {
+      selectedResults.set(bestResult.chunk.id, bestResult);
+    }
+  }
+
+  // Rank the remaining unique results.
+  const rankedResults = [...uniqueResults.values()]
+    .sort((a, b) => b.score - a.score);
+
+  // Fill the remaining context without losing query coverage. Coverage-Aware Retrieval.
+  for (const result of rankedResults) {
+
+    if (selectedResults.size >= MAX_RESULTS) {
+      break;
+    }
+
+    if (!selectedResults.has(result.chunk.id)) {
+      selectedResults.set(result.chunk.id, result);
+    }
+  }
+
+  const finalResults = [...selectedResults.values()];
+
+  // Log the final sources passed to the RAG context.
+  console.info(
+    '[Agentic Retrieval] Final sources:',
+    finalResults.map(result => ({
+      chunkId: result.chunk.id,
+      section: result.chunk.heading,
+      score: result.score
+    }))
+  );
+
+  return finalResults;
 }
