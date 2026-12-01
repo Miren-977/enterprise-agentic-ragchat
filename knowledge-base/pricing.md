@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-007
 title: Pricing and Fees
@@ -126,7 +125,7 @@ Additional charges may apply to:
 RRA discloses applicable additional service
 charges before obtaining client authorization.
 
-## Taxes
+## Taxes on Annual Service Fees and Service Prices
 
 All listed service prices exclude applicable taxes.
 

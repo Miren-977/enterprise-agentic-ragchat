@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-003
 title: Music Royalty Types
@@ -11,7 +10,7 @@ status: active
 
 # Music Royalty Types
 
-## Musical Works and Sound Recordings
+## Musical Composition Rights and Sound Recording Rights
 
 Music rights are generally divided into two distinct
 categories:
@@ -60,7 +59,7 @@ Common sources include:
 Collection mechanisms vary by territory and applicable
 licensing arrangements.
 
-## Digital Streaming Royalties
+## Digital Streaming Royalties and Per-Stream Rates
 
 Digital streaming may generate multiple revenue streams
 associated with both musical compositions and sound
@@ -118,7 +117,7 @@ Licensing fees are generally negotiated individually.
 
 RRA does not directly negotiate synchronization licenses.
 
-## User-Generated Content Revenue
+## User-Generated Content Revenue and YouTube Content ID
 
 Music used in user-generated content may generate
 revenue through platform-specific licensing,
@@ -133,7 +132,7 @@ the platform and the rights holder's agreements.
 RRA provides general guidance but does not directly
 administer YouTube Content ID.
 
-## Unclaimed Royalties
+## Causes and Recovery of Unclaimed Royalties
 
 Royalties may remain unclaimed or incorrectly
 allocated for several reasons:
@@ -151,7 +150,7 @@ collection gaps and preparing eligible claims.
 Recovery depends on available evidence, applicable
 deadlines and collection arrangements.
 
-## Royalty Eligibility
+## Music Royalty Eligibility and Entitlement Requirements
 
 Royalty entitlement depends on several factors:
 
@@ -165,7 +164,7 @@ Royalty entitlement depends on several factors:
 Holding one category of music rights does not
 automatically establish ownership of another.
 
-## Information Currency
+## Current Music Licensing Rules and Royalty Collection Policies
 
 Music licensing rules, collection mechanisms and
 platform policies may change over time.

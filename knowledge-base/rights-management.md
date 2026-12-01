@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-004
 title: Music Rights Management
@@ -11,7 +10,7 @@ status: active
 
 # Music Rights Management
 
-## Copyright Ownership
+## Music Copyright Ownership and Rights Administration
 
 Music copyright generally protects original musical
 compositions and sound recordings.
@@ -73,7 +72,7 @@ Music publishers may provide services such as:
 Publishing arrangements vary according to contractual
 terms and territorial coverage.
 
-## Collective Management Organizations
+## Collective Management Organizations (CMOs) and Performing Rights Organizations (PROs)
 
 Collective management organizations (CMOs) administer
 certain rights on behalf of eligible rights holders.
@@ -117,7 +116,7 @@ the client's agreed mandate.
 Existing contractual commitments must be reviewed
 before establishing a new administration arrangement.
 
-## ISRC
+## ISRC — Sound Recording Identification
 
 The International Standard Recording Code (ISRC)
 identifies a specific sound recording or music video
@@ -133,7 +132,7 @@ Different versions of a recording may require
 separate ISRC identifiers according to applicable
 ISRC allocation rules.
 
-## ISWC
+## ISWC — Musical Work Identification
 
 The International Standard Musical Work Code (ISWC)
 identifies a musical work.
@@ -145,7 +144,7 @@ recordings, each carrying its own ISRC.
 
 An ISWC does not constitute proof of copyright ownership.
 
-## IPI
+## IPI — Songwriter, Composer and Publisher Identification
 
 The Interested Parties Information (IPI) system
 identifies parties associated with musical rights,
@@ -154,7 +153,7 @@ including songwriters, composers and publishers.
 IPI identifiers help rights management organizations
 associate musical works with relevant interested parties.
 
-## UPC and EAN
+## UPC and EAN — Music Release Identification
 
 Universal Product Codes (UPC) and European Article
 Numbers (EAN) are product identifiers commonly used
@@ -163,7 +162,7 @@ for commercial music releases.
 They identify release products rather than individual
 musical compositions or sound recordings.
 
-## Royalty Splits
+## Royalty Splits and Ownership Percentages
 
 Royalty splits define how applicable royalty income
 is allocated among entitled parties.
@@ -197,7 +196,7 @@ Clients must disclose existing agreements with
 publishers, distributors and rights management
 organizations before authorizing overlapping services.
 
-## AI-Generated Music
+## AI-Generated Music Copyright and Royalty Eligibility
 
 Copyright eligibility and royalty entitlement for
 AI-generated or AI-assisted music depend on factors
@@ -220,7 +219,7 @@ or royalty collection.
 Current requirements must be verified through
 authoritative external sources.
 
-## Rights Disputes
+## Copyright Ownership Disputes and Legal Representation
 
 RRA may assist clients in identifying metadata
 inconsistencies and potential ownership conflicts.
@@ -231,7 +230,7 @@ provide legal representation.
 Unresolved ownership disputes may require assistance
 from qualified legal professionals.
 
-## Information Currency
+## Current Copyright Legislation and Registration Requirements
 
 Copyright legislation, registration requirements
 and collection organization policies may change.

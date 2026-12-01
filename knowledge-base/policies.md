@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-008
 title: Company Policies and Service Conditions
@@ -11,7 +10,7 @@ status: active
 
 # Company Policies and Service Conditions
 
-## Service Agreement
+## Rights Administration Service Agreement
 
 Resonance Rights Agency (RRA) provides rights
 administration services according to an agreed
@@ -31,7 +30,7 @@ Clients retain ownership of their music rights.
 RRA does not acquire copyright ownership through
 a standard rights administration agreement.
 
-## Contract Duration
+## Service Agreement Duration and Activation
 
 Standard service agreements have an initial
 duration of twelve months.
@@ -42,7 +41,7 @@ activation date.
 Enterprise agreements may have individually
 negotiated durations and conditions.
 
-## Contract Renewal
+## Contract Renewal and Automatic Renewal Policy
 
 Standard service agreements do not renew
 automatically.
@@ -52,7 +51,7 @@ Clients receive a renewal notification at least
 
 Renewal requires explicit client confirmation.
 
-## Cancellation and Termination
+## Service Agreement Cancellation and Termination
 
 Clients may request termination of their service
 agreement at any time.
@@ -68,7 +67,7 @@ where permitted by the agreement.
 Applicable statutory cancellation and termination
 rights remain unaffected.
 
-## Refund Policy
+## Annual Service Fee Refund Policy
 
 Annual service fees are generally non-refundable
 after service activation, except where required
@@ -80,7 +79,7 @@ and correction.
 Unsuccessful royalty collection does not
 automatically qualify for a service fee refund.
 
-## Client Responsibilities
+## Client Responsibilities and Registration Obligations
 
 Clients are responsible for:
 
@@ -94,7 +93,7 @@ Clients are responsible for:
 Clients must not knowingly submit unauthorized
 or fraudulent royalty claims.
 
-## Service Limitations
+## RRA Service Limitations and Royalty Guarantees
 
 RRA does not guarantee:
 
@@ -146,7 +145,7 @@ Users must not submit:
 The demonstration is not a secure channel
 for confidential client documentation.
 
-## External Information
+## External Information and Regulatory Requirements
 
 Information obtained from external sources
 may be subject to changes in legislation,
@@ -158,7 +157,7 @@ service agreements or company policies.
 Current legal and regulatory requirements
 should be verified through authoritative sources.
 
-## Complaints and Disputes
+## Client Complaints, Disputes and Response Times
 
 Clients may request a review of service-related
 complaints through authorized support channels.
@@ -169,7 +168,7 @@ within ten business days.
 Copyright ownership disputes may require
 independent legal assistance.
 
-## Policy Updates
+## Company Policy Updates and Contractual Changes
 
 Company policies may be updated to reflect
 operational, contractual or regulatory changes.

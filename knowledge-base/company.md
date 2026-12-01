@@ -10,7 +10,7 @@ status: active
 
 # Resonance Rights Agency
 
-## Company Overview
+## Resonance Rights Agency Company Overview
 
 Resonance Rights Agency (RRA) is an independent music rights
 administration and royalty collection agency.
@@ -19,12 +19,12 @@ We help independent artists, songwriters, composers, producers
 and record labels manage their music rights, identify unclaimed
 royalties and improve revenue collection worldwide.
 
-## Mission
+## RRA Mission and Royalty Collection Objectives
 
 Our mission is to simplify music rights administration and
 help music creators receive the royalties they are entitled to.
 
-## Core Business Areas
+## Core Music Rights Administration Services
 
 - Music rights administration
 - Royalty collection support
@@ -34,7 +34,7 @@ help music creators receive the royalties they are entitled to.
 - International royalty tracking
 - Royalty reporting
 
-## Target Customers
+## Target Customers and Music Industry Professionals
 
 - Independent artists
 - Songwriters and composers
@@ -42,7 +42,7 @@ help music creators receive the royalties they are entitled to.
 - Independent record labels
 - Music publishers
 
-## Business Model
+## RRA Business Model and Differences from Collecting Societies and Music Distributors
 
 RRA operates as an independent rights administration agency.
 

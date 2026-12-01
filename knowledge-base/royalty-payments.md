@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-006
 title: Royalty Payments and Reporting
@@ -29,7 +28,7 @@ Royalty collection depends on:
 RRA cannot guarantee specific royalty amounts
 or collection dates.
 
-## Payment Schedule
+## Quarterly Royalty Payment Schedule and Dates
 
 RRA processes royalty payments quarterly.
 
@@ -81,7 +80,7 @@ be converted into EUR before settlement.
 Applicable exchange rates and conversion fees
 are reflected in the royalty statement.
 
-## Administrative Deductions
+## Royalty Administration Fees and Payment Deductions
 
 Administrative fees are deducted according to
 the client's agreed service plan.
@@ -157,7 +156,7 @@ Recovered royalties are included in the
 standard payment cycle once the funds
 have been received and verified.
 
-## Payment Disputes
+## Royalty Payment Disputes and Response Times
 
 Clients may request a review of a royalty
 statement or payment calculation.
@@ -169,7 +168,7 @@ Resolution times depend on the complexity
 of the dispute and the availability of
 external reporting information.
 
-## Tax Responsibilities
+## Royalty Income Tax Reporting and Withholding
 
 Clients are responsible for complying with
 applicable tax reporting obligations.

@@ -1,4 +1,3 @@
-
 ---
 document_id: RRA-009
 title: Frequently Asked Questions
@@ -104,53 +103,80 @@ external rights management services.
 
 ## How much does RRA cost?
 
-RRA offers Essential, Professional and
-Enterprise service plans.
+RRA offers three service plans:
 
-Detailed annual fees, administration commissions
-and catalog capacities are specified in the
-Pricing and Fees document.
+- Essential: EUR 49 annually, 15% royalty
+  administration commission, up to 25 catalog entries.
+- Professional: EUR 149 annually, 10% royalty
+  administration commission, up to 250 catalog entries.
+- Enterprise: individually negotiated annual fees,
+  commissions and catalog capacity.
+
+All listed service prices exclude applicable taxes.
+
+Detailed commercial conditions are specified
+in the Pricing and Fees document.
 
 ## Are there additional fees for historical royalty recovery?
 
-Historical royalty recovery is an optional service.
+Historical royalty recovery is an optional service
+available under all plans.
 
-A recovery commission applies only to
+RRA charges a 20% recovery commission only on
 successfully recovered historical royalties.
 
-The applicable commission and calculation
-rules are specified in the Pricing and Fees
-document.
+This commission replaces the standard administration
+commission for the same recovered royalty amount.
+
+No recovery commission is charged when no
+historical royalties are recovered.
 
 ## When will I receive my royalties?
 
-RRA processes royalty payments quarterly,
-subject to the minimum payout threshold
-and availability of cleared funds.
+RRA processes royalty payments quarterly:
 
-Detailed payment dates and conditions are
-specified in the Royalty Payments and
-Reporting document.
+- Q1: April 30
+- Q2: July 31
+- Q3: October 31
+- Q4: January 31 of the following year
+
+Payments cover eligible cleared funds received
+during the corresponding calendar quarter.
+
+The minimum royalty payout threshold is EUR 50.
+
+If a scheduled payment date falls on a weekend
+or public holiday, processing takes place on
+the next business day.
 
 ## What happens if my royalties are below the minimum payout threshold?
 
-Eligible balances are carried forward
-to subsequent payment cycles until the
-minimum payout threshold is reached.
+The minimum royalty payout threshold is EUR 50.
+
+Eligible balances below EUR 50 are carried forward
+to subsequent payment cycles until the minimum
+payout threshold is reached.
 
 ## Can I cancel my agreement?
 
-Yes. Clients may request termination
-at any time.
+Yes. Clients may request termination at any time.
 
-The effective termination date depends
-on the service agreement and applicable
-legal requirements.
+Standard termination takes effect at the end
+of the current service period unless an earlier
+termination date is agreed or required by law.
+
+Applicable statutory cancellation and termination
+rights remain unaffected.
 
 ## Does my subscription renew automatically?
 
-No. Standard service agreements require
-explicit client confirmation before renewal.
+No. Standard service agreements do not renew
+automatically.
+
+Clients receive a renewal notification at least
+30 calendar days before the agreement expires.
+
+Renewal requires explicit client confirmation.
 
 ## Can I check my personal royalty balance through the chat?
 
@@ -164,6 +190,9 @@ No. Users must not submit banking details,
 passwords, identity documents or confidential
 contracts through the public customer support
 chat.
+
+Sensitive documentation must be handled through
+authorized secure submission channels.
 
 ## Can RRA provide legal advice?
 
