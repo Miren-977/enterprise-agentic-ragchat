@@ -80,8 +80,24 @@ export async function retrieveRelevantChunks(
     )
   }));
 
-  // Rank results and return the most relevant chunks.
-  return results
+    // Rank results and select the most relevant chunks.
+  const rankedResults = results
     .sort((a, b) => b.score - a.score)
     .slice(0, topK);
+
+  // Log retrieval diagnostics.
+  console.info('[Retrieval] Indexed chunks:', vectorStore.length);
+  console.info('[Retrieval] Top-K:', topK);
+
+  rankedResults.forEach((result, index) => {
+    console.info('[Retrieval]', {
+      rank: index + 1,
+      chunkId: result.chunk.id,
+      documentId: result.chunk.metadata.document_id,
+      section: result.chunk.heading,
+      score: result.score
+    });
+  });
+
+  return rankedResults;
 }

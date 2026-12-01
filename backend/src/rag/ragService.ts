@@ -47,7 +47,8 @@ Source citation rules:
 
 // Prepare the knowledge context for response generation.
 export async function prepareRAGContext(
-  query: string
+  query: string,
+  retrievedSources?: RetrievalResult[]
 ): Promise<RAGContext> {
 
   // Normalize and validate the user query.
@@ -57,8 +58,10 @@ export async function prepareRAGContext(
     throw new Error('RAG query cannot be empty.');
   }
 
-  // Retrieve relevant knowledge chunks.
-  const sources = await retrieveRelevantChunks(normalizedQuery);
+    // Use provided sources or perform standard retrieval.
+  const sources =
+    retrievedSources ??
+    await retrieveRelevantChunks(normalizedQuery);
 
   // Build a structured context with source references.
   const context = sources.map((result, index) => {

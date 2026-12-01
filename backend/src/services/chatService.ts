@@ -3,7 +3,7 @@
 // Separation of Concerns (SoC):
 // Business logic is independent of HTTP communication.
 
-import { prepareRAGContext } from '../rag/ragService';
+import { executeAgenticWorkflow } from '../agent/agenticWorkflow';
 import { generateResponse } from '../llm/llmService';
 import { extractCitations } from '../rag/citationService';
 import type { SourceCitation } from '../rag/citationService';
@@ -26,8 +26,8 @@ export async function processChatMessage(
     throw new Error('Chat message cannot be empty.');
   }
 
-  // Retrieve relevant knowledge and prepare the RAG context.
-  const ragContext = await prepareRAGContext(normalizedMessage);
+  // Execute hybrid retrieval and prepare the RAG context.
+  const ragContext = await executeAgenticWorkflow(normalizedMessage);
 
   // Generate a grounded response using the LLM.
   const response = await generateResponse(ragContext);

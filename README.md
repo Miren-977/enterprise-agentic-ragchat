@@ -119,7 +119,10 @@ Autonomous access to sensitive business systems, financial transactions and cont
 
 ## Supported Languages
 
-German, English, Italian, French, Spanish, Portuguese, Albanian, Georgian, Greek, Polish, Czech, Ukrainian, Arabic, Armenian, Bengali, Chinese, Dari, Persian, Russian and Turkish.
+German, English, Italian, French, Spanish, Portuguese,
+Turkish, Hebrew, Arabic, Russian, Ukrainian, Chinese,
+Japanese, Korean, Hindi, Polish, Dutch, Greek, Swedish
+and Romanian.
 
 Language quality and voice support will be evaluated individually.
 
@@ -183,7 +186,7 @@ In a production environment, operator dashboards and technical logs must be rest
 
 ## Demonstration
 
-The public demo will use fictional insurance-related knowledge documents to demonstrate multilingual customer support, agentic retrieval, multichannel messaging, voice interaction and human handover.
+The public demo will use fictional knowledge documents related to music rights and royalty management to demonstrate multilingual customer support, agentic retrieval, multichannel messaging, voice interaction and human handover.
 
 The demonstration interface will include:
 
@@ -220,9 +223,9 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 - [x] Knowledge base
 - [x] Custom RAG engine
 - [x] Source citations
-- [ ] Controlled agentic retrieval
+- [x] Controlled agentic retrieval
 - [ ] Agentic tool calling
-- [ ] Multilingual processing
+- [x] Multilingual Validation & Testing
 - [ ] Plugin architecture
 - [ ] LLM provider switching (GPT / Claude)
 - [ ] Supabase integration

@@ -13,7 +13,7 @@ const LLM_MODEL = 'gpt-4o-mini';
 let llmProvider: ChatOpenAI | null = null;
 
 // Initialize or reuse the language model provider.
-function getLLMProvider(): ChatOpenAI {
+export function getLLMProvider(): ChatOpenAI {
 
   if (!llmProvider) {
 
