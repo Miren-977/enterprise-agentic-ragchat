@@ -3,7 +3,13 @@
 // Select and execute authorized tools through the LLM.
 
 import { getLLMProvider } from '../llm/llmService';
-import { availableTools } from '../tools/toolRegistry';
+
+import {
+  availableTools,
+  royaltyCalculatorTool,
+  webSearchTool
+} from '../tools/toolRegistry';
+
 import type { RAGContext } from '../rag/ragService';
 
 const MAX_TOOL_CALLS = 3;
@@ -118,7 +124,49 @@ export async function executeToolCalls(
 
     try {
 
-      const output = await selectedTool.invoke(toolCall.args);
+      let output: unknown;
+
+      // Execute the selected tool with its specific input type.
+      switch (selectedTool.name) {
+
+        case 'calculate_royalties': {
+
+          const { grossRoyalties, commissionRate } =
+            toolCall.args;
+
+          if (
+            typeof grossRoyalties !== 'number' ||
+            typeof commissionRate !== 'number'
+          ) {
+            throw new Error('Invalid calculator arguments.');
+          }
+
+          output = await royaltyCalculatorTool.invoke({
+            grossRoyalties,
+            commissionRate
+          });
+
+          break;
+        }
+
+        case 'search_web': {
+
+          const { query } = toolCall.args;
+
+          if (typeof query !== 'string') {
+            throw new Error('Invalid web search arguments.');
+          }
+
+          output = await webSearchTool.invoke({
+            query
+          });
+
+          break;
+        }
+
+        default:
+          continue;
+      }
 
       results.push({
         name: selectedTool.name,
