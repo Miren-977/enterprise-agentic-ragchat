@@ -224,7 +224,7 @@ Incremental Netlify deployments will enable continuous online testing and evalua
 - [x] Custom RAG engine
 - [x] Source citations
 - [x] Controlled agentic retrieval
-- [ ] Agentic tool calling
+- [x] Agentic tool calling + Web-Augmented RAG
 - [x] Multilingual Validation & Testing
 - [ ] Plugin architecture
 - [ ] LLM provider switching (GPT / Claude)

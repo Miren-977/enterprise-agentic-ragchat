@@ -1,9 +1,11 @@
-
 // LLM Layer
 // LLM Service:
-// Generate responses using the configured language model.
+// Generate responses using the configured language model,
+// retrieved knowledge, external sources and authorized tool results.
 
 import { ChatOpenAI } from '@langchain/openai';
+
+import { buildExternalContext } from '../rag/ragService';
 import type { RAGContext } from '../rag/ragService';
 
 // Define the language model configuration.
@@ -34,12 +36,29 @@ export function getLLMProvider(): ChatOpenAI {
   return llmProvider;
 }
 
-// Generate a response using the retrieved knowledge.
+// Generate a response using retrieved knowledge,
+// external sources and authorized tool results.
 export async function generateResponse(
   ragContext: RAGContext
 ): Promise<string> {
 
   const model = getLLMProvider();
+
+  // Prepare validated and numbered external sources.
+  const externalContext = buildExternalContext(
+    ragContext.webSources,
+    ragContext.sources.length
+  );
+
+  // Exclude raw web search results to avoid duplication.
+  const nonWebToolResults = ragContext.toolResults.filter(
+    result => result.name !== 'search_web'
+  );
+
+  // Prepare authorized non-web tool results.
+  const toolContext = nonWebToolResults.length > 0
+    ? JSON.stringify(nonWebToolResults, null, 2)
+    : 'No non-web tools were executed successfully.';
 
   // Send the system instructions and grounded context.
   const response = await model.invoke([
@@ -52,6 +71,12 @@ export async function generateResponse(
       content: [
         'Knowledge Base Context:',
         ragContext.context,
+        '',
+        'External Sources:',
+        externalContext || 'No external sources available.',
+        '',
+        'Authorized Tool Results:',
+        toolContext,
         '',
         'Customer Question:',
         ragContext.query

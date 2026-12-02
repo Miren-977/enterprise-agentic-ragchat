@@ -1,4 +1,3 @@
-
 // Presentation Layer
 // Single Responsibility Principle (SRP):
 // This component renders an individual chat message.
@@ -38,16 +37,32 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                   </span>
 
                   <div className="citation-details">
-                    <span className="citation-document">
-                      {citation.title}
-                    </span>
+
+                    {/* Render external sources as clickable links. */}
+                    {citation.sourceType === 'external' &&
+                      citation.url ? (
+                        <a
+                          className="citation-document"
+                          href={citation.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {citation.title}
+                        </a>
+                      ) : (
+                        <span className="citation-document">
+                          {citation.title}
+                        </span>
+                      )}
 
                     <span className="citation-section">
                       {citation.section}
                     </span>
 
                     <span className="citation-document-id">
-                      {citation.documentId}
+                      {citation.sourceType === 'external'
+                        ? 'External Source'
+                        : citation.documentId}
                     </span>
                   </div>
                 </li>

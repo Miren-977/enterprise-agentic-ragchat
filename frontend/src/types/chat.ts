@@ -1,4 +1,3 @@
-
 // Presentation Layer - Shared Data Types.
 // Type Safety: define a consistent message structure.
 
@@ -13,6 +12,8 @@ export interface SourceCitation {
   title: string;
   section: string;
   source: string;
+  sourceType: 'internal' | 'external';
+  url?: string;
 }
 
 // Define the structured API response.

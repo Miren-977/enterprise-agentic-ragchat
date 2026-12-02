@@ -1,4 +1,3 @@
-
 // Application Layer
 // Separation of Concerns (SoC):
 // Business logic is independent of HTTP communication.
@@ -32,10 +31,11 @@ export async function processChatMessage(
   // Generate a grounded response using the LLM.
   const response = await generateResponse(ragContext);
 
-  // Extract and validate source citations.
+  // Extract and validate internal and external source citations.
   const citations = extractCitations(
     response,
-    ragContext.sources
+    ragContext.sources,
+    ragContext.webSources
   );
 
   // Return the structured application response.

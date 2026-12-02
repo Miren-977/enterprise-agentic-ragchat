@@ -1,6 +1,7 @@
 // Agent Layer
 // Agentic Workflow:
-// Coordinate hybrid retrieval using a LangGraph StateGraph.
+// Coordinate hybrid retrieval and controlled tool calling
+// using a LangGraph StateGraph.
 
 import { Annotation, StateGraph, START, END } from '@langchain/langgraph';
 
@@ -12,7 +13,14 @@ import type { ContextSufficiency } from './contextEvaluator';
 
 import { performAgenticRetrieval } from './agenticRetrieval';
 
-import { prepareRAGContext } from '../rag/ragService';
+import { executeToolCalls } from './toolCallingService';
+import type { ToolResult } from './toolCallingService';
+
+import {
+  prepareRAGContext,
+  extractWebSources
+} from '../rag/ragService';
+
 import type { RAGContext } from '../rag/ragService';
 
 // Define the shared workflow state.
@@ -21,11 +29,14 @@ const WorkflowState = Annotation.Root({
   route: Annotation<RetrievalRoute>(),
   ragContext: Annotation<RAGContext>(),
   sufficiency: Annotation<ContextSufficiency>(),
-  fallbackUsed: Annotation<boolean>()
+  fallbackUsed: Annotation<boolean>(),
+  toolResults: Annotation<ToolResult[]>()
 });
 
 // Node 1: Select the retrieval strategy.
-async function routerNode(state: typeof WorkflowState.State) {
+async function routerNode(
+  state: typeof WorkflowState.State
+) {
 
   const route = await selectRetrievalRoute(state.question);
 
@@ -101,6 +112,23 @@ async function fallbackNode(
   };
 }
 
+// Node 6: Execute controlled tool calling.
+async function toolCallingNode(
+  state: typeof WorkflowState.State
+) {
+
+  const toolResults = await executeToolCalls(
+    state.ragContext
+  );
+
+  console.info(
+    '[Workflow] Executed tools:',
+    toolResults.length
+  );
+
+  return { toolResults };
+}
+
 // Define and compile the workflow graph.
 const workflow = new StateGraph(WorkflowState)
 
@@ -110,6 +138,7 @@ const workflow = new StateGraph(WorkflowState)
   .addNode('agenticRetrieval', agenticRetrievalNode)
   .addNode('evaluator', evaluatorNode)
   .addNode('fallback', fallbackNode)
+  .addNode('toolCalling', toolCallingNode)
 
   // Define the entry point.
   .addEdge(START, 'router')
@@ -128,23 +157,42 @@ const workflow = new StateGraph(WorkflowState)
   .addEdge('standardRetrieval', 'evaluator')
   .addEdge('agenticRetrieval', 'evaluator')
 
-  // Decide whether additional retrieval is necessary.
+  // Decide whether retrieval or tool execution is necessary.
   .addConditionalEdges(
     'evaluator',
-    state =>
-      state.sufficiency === 'insufficient' &&
-      state.route === 'standard' &&
-      !state.fallbackUsed
-        ? 'retry'
-        : 'finish',
+    state => {
+
+      if (
+        state.sufficiency === 'insufficient' &&
+        state.route === 'standard' &&
+        !state.fallbackUsed
+      ) {
+        return 'retry';
+      }
+
+      // Enable tool selection for complex questions
+      // or when internal knowledge is insufficient.
+      if (
+        state.route === 'agentic' ||
+        state.sufficiency === 'insufficient'
+      ) {
+        return 'tools';
+      }
+
+      return 'finish';
+    },
     {
       retry: 'fallback',
+      tools: 'toolCalling',
       finish: END
     }
   )
 
   // Re-evaluate the context after fallback.
   .addEdge('fallback', 'evaluator')
+
+  // Finish after controlled tool execution.
+  .addEdge('toolCalling', END)
 
   .compile();
 
@@ -155,7 +203,8 @@ export async function executeAgenticWorkflow(
 
   const result = await workflow.invoke({
     question,
-    fallbackUsed: false
+    fallbackUsed: false,
+    toolResults: []
   });
 
   console.info(
@@ -163,5 +212,20 @@ export async function executeAgenticWorkflow(
     result.sufficiency
   );
 
-  return result.ragContext;
+  // Extract validated external sources.
+  const webSources = extractWebSources(
+    result.toolResults
+  );
+
+  console.info(
+    '[Workflow] External sources:',
+    webSources.length
+  );
+
+  // Return the complete RAG context.
+  return {
+    ...result.ragContext,
+    toolResults: result.toolResults,
+    webSources
+  };
 }
