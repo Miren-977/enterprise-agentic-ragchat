@@ -10,9 +10,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": [
-  "frontend/src",
-  "backend/src",
-  "netlify/functions"
-  ]
+    "include": [
+    "frontend/src",
+    "backend/src",
+    "netlify/functions"
+    ]
 }
