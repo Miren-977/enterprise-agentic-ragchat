@@ -6,8 +6,7 @@ import { getLLMProvider } from '../llm/llmService';
 
 import {
   availableTools,
-  royaltyCalculatorTool,
-  webSearchTool
+  executeRegisteredTool
 } from '../tools/toolRegistry';
 
 import type { RAGContext } from '../rag/ragService';
@@ -20,6 +19,8 @@ Select the authorized tools required to answer the complete
 customer question.
 
 General rules:
+- Select only tools currently available to the model.
+- Never request disabled or unavailable tools.
 - Identify all distinct information needs in the question.
 - Evaluate each part of the question independently.
 - Prioritize the internal knowledge base for company-specific
@@ -82,6 +83,22 @@ export async function executeToolCalls(
   ragContext: RAGContext
 ): Promise<ToolResult[]> {
 
+  // Skip tool selection when no tool plugins are enabled.
+  if (availableTools.length === 0) {
+
+    console.info(
+      '[Tool Calling] No enabled tools. Skipping tool selection.'
+    );
+
+    return [];
+  }
+
+  // Log the tools enabled by the plugin configuration.
+  console.info(
+    '[Tool Calling] Available tools:',
+    availableTools.map(tool => tool.name)
+  );
+
   // Bind authorized tools to the language model.
   const model = getLLMProvider().bindTools(availableTools);
 
@@ -112,7 +129,7 @@ export async function executeToolCalls(
   const results: ToolResult[] = [];
   let webSearchCount = 0;
 
-  // Execute only registered tools.
+  // Execute only registered and enabled tools.
   for (const toolCall of toolCalls) {
 
     const selectedTool = availableTools.find(
@@ -120,6 +137,12 @@ export async function executeToolCalls(
     );
 
     if (!selectedTool) {
+
+      console.warn(
+        '[Tool Calling] Unavailable tool blocked:',
+        toolCall.name
+      );
+
       continue;
     }
 
@@ -149,53 +172,15 @@ export async function executeToolCalls(
 
     try {
 
-      let output: unknown;
-
-      // Execute the selected tool with its specific input type.
-      switch (selectedTool.name) {
-
-        case 'calculate_royalties': {
-
-          const { grossRoyalties, commissionRate } =
-            toolCall.args;
-
-          if (
-            typeof grossRoyalties !== 'number' ||
-            typeof commissionRate !== 'number'
-          ) {
-            throw new Error('Invalid calculator arguments.');
-          }
-
-          output = await royaltyCalculatorTool.invoke({
-            grossRoyalties,
-            commissionRate
-          });
-
-          break;
-        }
-
-        case 'search_web': {
-
-          const { query } = toolCall.args;
-
-          if (typeof query !== 'string') {
-            throw new Error('Invalid web search arguments.');
-          }
-
-          output = await webSearchTool.invoke({
-            query
-          });
-
-          break;
-        }
-
-        default:
-          continue;
-      }
+      // Execute the tool through its registered adapter.
+      const output = await executeRegisteredTool(
+        selectedTool.name,
+        toolCall.args
+      );
 
       results.push({
         name: selectedTool.name,
-        output: String(output)
+        output
       });
 
       console.info(
