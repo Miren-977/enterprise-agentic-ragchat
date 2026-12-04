@@ -4,7 +4,7 @@
 
 // Central plugin activation settings.
 export const pluginConfig: Record<string, boolean> = {
-  royaltyCalculator: false,
+  royaltyCalculator: true,
   tavily: false
 };
 
