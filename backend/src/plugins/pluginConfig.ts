@@ -4,8 +4,8 @@
 
 // Central plugin activation settings.
 export const pluginConfig: Record<string, boolean> = {
-  royaltyCalculator: true,
-  tavily: true
+  royaltyCalculator: false,
+  tavily: false
 };
 
 // Check whether a plugin is enabled.
